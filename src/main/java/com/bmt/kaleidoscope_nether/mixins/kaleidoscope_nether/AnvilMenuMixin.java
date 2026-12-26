@@ -2,7 +2,6 @@ package com.bmt.kaleidoscope_nether.mixins.kaleidoscope_nether;
 
 import com.bmt.kaleidoscope_nether.api.event.AnvilUpdateEvent;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -49,14 +48,14 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
         e.post();
         if (e.isCanceled()) {
             outputSlot.setItem(0, ItemStack.EMPTY);
-            container.cost.set((int) Mth.clamp(0L, 0L, 2147483647L));
+            container.cost.set(0);
             container.repairItemCountCost = 0;
             return false;
         } else if (e.getOutput().isEmpty()) {
             return true;
         } else {
             outputSlot.setItem(0, e.getOutput());
-            container.cost.set((int) Mth.clamp(e.getCost(), 0L, 2147483647L));
+            container.cost.set(Math.clamp(e.getCost(), 0, Integer.MAX_VALUE));
             container.repairItemCountCost = e.getMaterialCost();
             return false;
         }

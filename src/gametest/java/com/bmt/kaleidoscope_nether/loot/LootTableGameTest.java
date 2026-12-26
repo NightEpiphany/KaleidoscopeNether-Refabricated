@@ -45,8 +45,8 @@ public final class LootTableGameTest {
                 helper.assertTrue(decoded.error().isEmpty(), "Cannot decode " + id + ": " + decoded.error());
                 var table = decoded.getOrThrow();
                 var problems = new ProblemReporter.Collector();
-                table.validate(new ValidationContext(problems, table.getParamSet(), registries));
-                helper.assertTrue(problems.isEmpty(), "Invalid loot table " + id + ": " + problems.getReport());
+                table.validate(new ValidationContext(problems, table.getParamSet()));
+                helper.assertTrue(!problems.hasAnyProblems(), "Invalid loot table " + id + ": " + problems.getReport());
             }
             helper.assertTrue(lootTables.get(key).isPresent(), "Loot table was not loaded: " + id);
         }

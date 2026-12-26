@@ -8,13 +8,19 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRenderHandler;
 import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.material.Fluid;
 import org.jspecify.annotations.NonNull;
 
@@ -24,33 +30,24 @@ import static com.bmt.kaleidoscope_nether.KaleidoscopeNether.id;
 public class ClientEvents {
 
     public static void register() {
-        EntityRenderers.register(KNEntities.BLAZE_HEART_PROJECTILE.get(), ThrownItemRenderer::new);
+        register(KNEntities.BLAZE_HEART_PROJECTILE.get(), ThrownItemRenderer::new);
 
-        registerCrimsonJuiceRender(KNFluids.CRIMSON_JUICE, KNFluids.FLOWING_CRIMSON_JUICE);
-        registerWarpedJuiceRender(KNFluids.WARPED_JUICE, KNFluids.FLOWING_WARPED_JUICE);
+        registerJuiceRender(KNFluids.CRIMSON_JUICE, "crimson_juice", 0xFFEB5E5E);
+        registerJuiceRender(KNFluids.WARPED_JUICE, "warped_juice", 0xFFEB5E5E);
     }
 
-    private static void registerCrimsonJuiceRender(Fluid still, Fluid flowing) {
-        registerRender(still, flowing, "block/crimson_juice_still", "block/crimson_juice_flow", 0xFFEB5E5E);
+    private static <T extends Entity> void register(final EntityType<? extends T> type, final EntityRendererProvider<T> renderer) {
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(
+                ClientRegistries.ENTITY_RENDERER,
+                BuiltInRegistries.ENTITY_TYPE.getKey(type)
+        ), renderer);
     }
 
-    private static void registerWarpedJuiceRender(Fluid still, Fluid flowing) {
-        registerRender(still, flowing, "block/warped_juice_still", "block/warped_juice_flow", 0xFFEB5E5E);
-    }
+    private static void registerJuiceRender(Fluid fluid, String name, int color) {
+        Material still = new Material(id("block/" + name + "_still"));
+        Material flowing = new Material(id("block/" + name + "_flow"));
+        FluidRenderingRegistry.register(fluid, new FluidModel.Unbaked(still, flowing, null, null));
 
-    @Environment(EnvType.CLIENT)
-    private static void registerRender(Fluid still, Fluid flowing, String stillTexture, String flowTexture, int color) {
-        Identifier stillId = id(stillTexture);
-        Identifier flowId = id(flowTexture);
-        Material stillMaterial = new Material(stillId);
-        Material flowMaterial = new Material(flowId);
-        FluidRenderingRegistry.register(still, flowing, new FluidModel.Unbaked(stillMaterial, flowMaterial, null, null), FluidRenderingRegistry.get(still));
-        registration(still, color);
-        registration(flowing, color);
-    }
-
-    @Environment(EnvType.CLIENT)
-    private static void registration(Fluid fluid, int color) {
         FluidVariantRendering.register(fluid, new FluidVariantRenderHandler() {
             @Override
             public int getColor(@NonNull FluidVariant fluidVariant, BlockAndTintGetter view, BlockPos pos) {

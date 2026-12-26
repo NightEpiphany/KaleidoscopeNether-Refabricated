@@ -58,7 +58,7 @@ public class KNCropBlockBase extends CropBlock {
                     popResource(pLevel, pPos, itemStack);
                 }
             });
-            pState.spawnAfterBreak((ServerLevel) pLevel, pPos, pTool, true);
+            pState.spawnAfterBreak((ServerLevel) pLevel, pPos, pTool, true, null);
         }
     }
 }

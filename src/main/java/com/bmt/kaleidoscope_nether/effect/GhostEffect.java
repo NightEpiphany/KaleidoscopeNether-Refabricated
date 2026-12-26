@@ -24,9 +24,9 @@ public class GhostEffect extends MobEffect {
             final double climbSpeed = entity.isSuppressingSlidingDownLadder() ? 0.0D : 0.2D;
 
             entity.setDeltaMovement(
-                    Mth.clamp(motion.x, -horizontalLimit, horizontalLimit),
+                    Math.clamp(motion.x, -horizontalLimit, horizontalLimit),
                     Math.max(motion.y, climbSpeed),
-                    Mth.clamp(motion.z, -horizontalLimit, horizontalLimit)
+                    Math.clamp(motion.z, -horizontalLimit, horizontalLimit)
             );
             entity.syncVelocity = true;
             entity.setDiscardFriction(true);

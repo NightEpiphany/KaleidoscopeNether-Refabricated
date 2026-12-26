@@ -13,10 +13,10 @@ import com.bmt.kaleidoscope_nether.init.*;
 import com.bmt.kaleidoscope_nether.integration.KaleidoscopeDollIntegration;
 import com.bmt.kaleidoscope_nether.worldgen.KNWorldGeneration;
 import com.mojang.logging.LogUtils;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
-import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
 
 public final class KaleidoscopeNether implements ModInitializer {
@@ -25,7 +25,7 @@ public final class KaleidoscopeNether implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, MainConfig.SPEC);
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.LOCAL, MainConfig.SPEC);
 
         KNEffects.registerEffects();
         KNSounds.registerSoundEvents();

@@ -5,9 +5,10 @@ import com.bmt.kaleidoscope_nether.block.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.StoveBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -39,14 +40,14 @@ public final class KNBlocks {
     public static final Supplier<StoveBlock> NETHER_STOVE = register("nether_stove",
             StoveBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(StoveBlock.LIT) ? 13 : 0)
                     .randomTicks()
                     .strength(1.5F, 6.0F));
 
     private static <T extends Block> Supplier<T> register(String name, Function<BlockBehaviour.Properties, T> factory, BlockBehaviour.Properties properties) {
-        ResourceKey<Block> resourceKey = ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, KaleidoscopeNether.id(name));
+        ResourceKey<Block> resourceKey = ResourceKey.create(Registries.BLOCK, KaleidoscopeNether.id(name));
         T block = factory.apply(properties.setId(resourceKey));
         Registry.register(BuiltInRegistries.BLOCK, resourceKey, block);
         return () -> block;
@@ -58,7 +59,7 @@ public final class KNBlocks {
                 .noCollision()
                 .randomTicks()
                 .instabreak()
-                .sound(SoundType.CROP)
+                .sound(BlockSoundSets.CROP)
                 .pushReaction(PushReaction.POPPED);
     }
 
@@ -68,7 +69,7 @@ public final class KNBlocks {
                 .randomTicks()
                 .noCollision()
                 .instabreak()
-                .sound(SoundType.WEEPING_VINES)
+                .sound(BlockSoundSets.WEEPING_VINES)
                 .pushReaction(PushReaction.POPPED);
     }
 
