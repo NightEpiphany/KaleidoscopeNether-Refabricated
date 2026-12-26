@@ -33,7 +33,9 @@ public final class KNCreativeTabs {
                         output.accept(KNItems.STAR_DUST.get());
                         output.accept(KNItems.BLAZE_HEART.get());
                         output.accept(KNItems.CRIMSON_FRUIT.get());
+                        output.accept(KNItems.CRIMSON_BUCKET.get());
                         output.accept(KNItems.WARPED_FRUIT.get());
+                        output.accept(KNItems.WARPED_BUCKET.get());
                         output.accept(KNItems.SOUL_PEPPER.get());
                         output.accept(KNItems.POISONOUS_FRUIT.get());
                         output.accept(KNItems.LAVA_ROASTED_CHICKEN.get());

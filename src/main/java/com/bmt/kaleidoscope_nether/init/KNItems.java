@@ -14,7 +14,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
@@ -97,6 +99,14 @@ public final class KNItems {
     // 诡异果
     public static final Supplier<Item> WARPED_FRUIT = register("warped_fruit",
             properties -> new SpecialFruitBlockItem(KNBlocks.TWISTING_CAVE_VINES.get(), properties, KNFoods.WARPED_FRUIT, KNConsumables.WARPED_FRUIT, Rarity.COMMON));
+
+    // 绯红果汁桶
+    public static final Supplier<BucketItem> CRIMSON_BUCKET = register("crimson_bucket",
+            properties -> new BucketItem(KNFluids.CRIMSON_JUICE, properties.stacksTo(1).craftRemainder(Items.BUCKET)));
+
+    // 诡异果汁桶
+    public static final Supplier<BucketItem> WARPED_BUCKET = register("warped_bucket",
+            properties -> new BucketItem(KNFluids.WARPED_JUICE, properties.stacksTo(1).craftRemainder(Items.BUCKET)));
 
     // 下界猪儿虫
     public static final Supplier<Item> NETHER_CATERPILLAR = register("nether_caterpillar",

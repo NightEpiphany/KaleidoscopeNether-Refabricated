@@ -34,11 +34,11 @@ public final class KaleidoscopeNether implements ModInitializer {
         KNEntities.registerEntities();
         KNPotions.registerPotions();
         KNAdvancementTriggerRegistry.register();
+        KNFluids.registerFluids();
         KNItems.registerItems();
         KNFoodBiteRegistry.registerFoodBiteBlocks();
         KNCreativeTabs.registerTabs();
         KNFoods.init();
-        KNFluids.registerFluids();
         KNEventSubscriber.register();
         ModEvents.register();
         DamageEventHandler.register();
