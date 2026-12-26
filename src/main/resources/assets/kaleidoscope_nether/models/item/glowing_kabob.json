@@ -1,5 +1,5 @@
 {
-  "parent": "item/generated",
+  "parent": "minecraft:item/handheld_skewer",
   "textures": {
     "layer0": "kaleidoscope_nether:item/glowing_kabob"
   }
