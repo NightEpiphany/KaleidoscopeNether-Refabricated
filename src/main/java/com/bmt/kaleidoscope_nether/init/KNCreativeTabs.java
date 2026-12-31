@@ -37,7 +37,9 @@ public final class KNCreativeTabs {
                         output.accept(KNItems.WARPED_FRUIT.get());
                         output.accept(KNItems.WARPED_BUCKET.get());
                         output.accept(KNItems.SOUL_PEPPER.get());
+                        output.accept(KNItems.SOUL_BUCKET.get());
                         output.accept(KNItems.POISONOUS_FRUIT.get());
+                        output.accept(KNItems.POISONOUS_BUCKET.get());
                         output.accept(KNItems.LAVA_ROASTED_CHICKEN.get());
                         output.accept(KNItems.ROUJIAMO.get());
                         output.accept(KNItems.SPICY_POT.get());

@@ -19,6 +19,8 @@
   "item.kaleidoscope_nether.nether_caterpillar.tooltip.line1": "§7Drops when harvesting Nether Wart",
   "item.kaleidoscope_nether.crimson_fruit": "Crimson Fruit",
   "item.kaleidoscope_nether.warped_fruit": "Warped Fruit",
+  "item.kaleidoscope_nether.poisonous_bucket": "Poisonous Fruit Juice Bucket",
+  "item.kaleidoscope_nether.soul_bucket": "Soul Pepper Juice Bucket",
   "item.kaleidoscope_nether.crimson_bucket": "Crimson Fruit Juice Bucket",
   "item.kaleidoscope_nether.warped_bucket": "Warped Fruit Juice Bucket",
   "block.kaleidoscope_nether.crimson_juice": "Crimson Fruit Juice",

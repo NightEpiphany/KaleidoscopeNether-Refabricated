@@ -102,11 +102,19 @@ public final class KNItems {
 
     // 绯红果汁桶
     public static final Supplier<BucketItem> CRIMSON_BUCKET = register("crimson_bucket",
-            properties -> new BucketItem(KNFluids.CRIMSON_JUICE, properties.stacksTo(1).craftRemainder(Items.BUCKET)));
+            properties -> new BucketItem(KNFluids.CRIMSON_JUICE, properties.stacksTo(16).craftRemainder(Items.BUCKET)));
+
+    // 灵魂果汁桶
+    public static final Supplier<BucketItem> SOUL_BUCKET = register("soul_bucket",
+            properties -> new BucketItem(KNFluids.SOUL_JUICE, properties.stacksTo(16).craftRemainder(Items.BUCKET)));
+
+    // 剧毒果汁桶
+    public static final Supplier<BucketItem> POISONOUS_BUCKET = register("poisonous_bucket",
+            properties -> new BucketItem(KNFluids.POISONOUS_JUICE, properties.stacksTo(16).craftRemainder(Items.BUCKET)));
 
     // 诡异果汁桶
     public static final Supplier<BucketItem> WARPED_BUCKET = register("warped_bucket",
-            properties -> new BucketItem(KNFluids.WARPED_JUICE, properties.stacksTo(1).craftRemainder(Items.BUCKET)));
+            properties -> new BucketItem(KNFluids.WARPED_JUICE, properties.stacksTo(16).craftRemainder(Items.BUCKET)));
 
     // 下界猪儿虫
     public static final Supplier<Item> NETHER_CATERPILLAR = register("nether_caterpillar",

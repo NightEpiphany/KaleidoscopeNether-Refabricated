@@ -19,6 +19,8 @@
   "item.kaleidoscope_nether.nether_caterpillar.tooltip.line1": "§7Выпадает при сборе нароста Нижнего мира",
   "item.kaleidoscope_nether.crimson_fruit": "Багровый плод",
   "item.kaleidoscope_nether.warped_fruit": "Искажённый плод",
+  "item.kaleidoscope_nether.poisonous_bucket": "Ведро с ядовитым фруктовым соком",
+  "item.kaleidoscope_nether.soul_bucket": "Ведро с соком Душистого Перца",
   "item.kaleidoscope_nether.crimson_bucket": "Ведро сока багрового плода",
   "item.kaleidoscope_nether.warped_bucket": "Ведро сока искажённого плода",
   "block.kaleidoscope_nether.crimson_juice": "Сок багрового плода",

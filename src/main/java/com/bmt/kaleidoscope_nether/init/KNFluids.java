@@ -20,6 +20,8 @@ public final class KNFluids {
 
     public static final FlowingFluid WARPED_JUICE = registerJuice("warped");
     public static final FlowingFluid CRIMSON_JUICE = registerJuice("crimson");
+    public static final FlowingFluid SOUL_JUICE = registerJuice("soul");
+    public static final FlowingFluid POISONOUS_JUICE = registerJuice("poisonous");
 
     private static FlowingFluid registerJuice(String fruit) {
         String name = fruit + "_juice";

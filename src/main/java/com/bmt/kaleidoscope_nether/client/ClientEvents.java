@@ -18,6 +18,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -32,8 +33,10 @@ public class ClientEvents {
     public static void register() {
         register(KNEntities.BLAZE_HEART_PROJECTILE.get(), ThrownItemRenderer::new);
 
-        registerJuiceRender(KNFluids.CRIMSON_JUICE, "crimson_juice", 0xFFEB5E5E);
-        registerJuiceRender(KNFluids.WARPED_JUICE, "warped_juice", 0xFFEB5E5E);
+        registerJuiceRender(KNFluids.CRIMSON_JUICE, "crimson_juice", 0xFFFFFFFF);
+        registerJuiceRender(KNFluids.SOUL_JUICE, "soul_juice", 0xFFFFFFFF);
+        registerJuiceRender(KNFluids.POISONOUS_JUICE, "poisonous_juice", 0xFFFFFFFF);
+        registerJuiceRender(KNFluids.WARPED_JUICE, "warped_juice", 0xFFFFFFFF);
     }
 
     private static <T extends Entity> void register(final EntityType<? extends T> type, final EntityRendererProvider<T> renderer) {
@@ -43,11 +46,22 @@ public class ClientEvents {
         ), renderer);
     }
 
-    private static void registerJuiceRender(Fluid fluid, String name, int color) {
-        Material still = new Material(id("block/" + name + "_still"));
-        Material flowing = new Material(id("block/" + name + "_flow"));
-        FluidRenderingRegistry.register(fluid, new FluidModel.Unbaked(still, flowing, null, null));
+    private static void registerJuiceRender(Fluid fluid, String id, int color) {
+        registerRender(fluid, "block/" + id + "_still", "block/" + id + "_flow", color);
+    }
 
+    @Environment(EnvType.CLIENT)
+    private static void registerRender(Fluid fluid, String stillTexture, String flowTexture, int color) {
+        Identifier stillId = id(stillTexture);
+        Identifier flowId = id(flowTexture);
+        Material stillMaterial = new Material(stillId);
+        Material flowMaterial = new Material(flowId);
+        FluidRenderingRegistry.register(fluid, new FluidModel.Unbaked(stillMaterial, flowMaterial, null, null), FluidRenderingRegistry.get(fluid));
+        registration(fluid, color);
+    }
+
+    @Environment(EnvType.CLIENT)
+    private static void registration(Fluid fluid, int color) {
         FluidVariantRendering.register(fluid, new FluidVariantRenderHandler() {
             @Override
             public int getColor(@NonNull FluidVariant fluidVariant, BlockAndTintGetter view, BlockPos pos) {

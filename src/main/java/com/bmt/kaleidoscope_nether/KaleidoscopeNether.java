@@ -47,6 +47,7 @@ public final class KaleidoscopeNether implements ModInitializer {
         AnvilEventHandler.register();
         ItemTabEventHandler.register();
         KaleidoscopeDollIntegration.register();
+        KNSoupBases.registerSoupBases();
 
         LOGGER.info("Kaleidoscope Nether initialized on Fabric");
     }

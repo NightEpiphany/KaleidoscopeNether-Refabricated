@@ -19,6 +19,8 @@
   "item.kaleidoscope_nether.nether_caterpillar.tooltip.line1": "§7네더 사마귀 수확 시 확률적으로 드롭",
   "item.kaleidoscope_nether.crimson_fruit": "진홍빛 열매",
   "item.kaleidoscope_nether.warped_fruit": "뒤틀린 열매",
+  "item.kaleidoscope_nether.poisonous_bucket": "독이 든 과일 주스 통",
+  "item.kaleidoscope_nether.soul_bucket": "소울 페퍼 주스 버킷",
   "item.kaleidoscope_nether.crimson_bucket": "진홍빛 열매 주스 양동이",
   "item.kaleidoscope_nether.warped_bucket": "뒤틀린 열매 주스 양동이",
   "block.kaleidoscope_nether.crimson_juice": "진홍빛 열매 주스",

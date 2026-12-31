@@ -1,0 +1,14 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:any_mods_loaded",
+      "values": [
+        "kaleidoscope_tavern"
+      ]
+    }
+  ],
+  "type": "kaleidoscope_tavern:pressing_tub",
+  "fluid": "kaleidoscope_nether:poisonous_juice",
+  "fluid_amount": 125,
+  "ingredient": "kaleidoscope_nether:poisonous_fruit"
+}
